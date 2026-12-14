@@ -5,6 +5,7 @@ public class CreditManager : MonoBehaviour
 {
     public TextMeshProUGUI creditText;
     public GameObject creditPanel;
+
     private string[] attributionTexts = {
         "vividly by skylar.mianlind -- https://freesound.org/s/639756/ -- License: Attribution 4.0",
         "just a dream by skylar.mianlind -- https://freesound.org/s/640680/ -- License: Attribution 4.0",

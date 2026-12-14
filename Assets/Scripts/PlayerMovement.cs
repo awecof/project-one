@@ -1,12 +1,15 @@
+using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public GameManager gameManager;
     public PauseController pauseController;
+    public MonoBehaviour inputSource;
     private Camera mainCamera;
     private SpriteRenderer spriteRenderer;
+    private IPlayerInput playerInput;
 
     public float moveSpeed = 7f;
 
@@ -15,26 +18,18 @@ public class PlayerMovement : MonoBehaviour
     {
         mainCamera = Camera.main;
         spriteRenderer = GetComponent<SpriteRenderer>();
+        playerInput = inputSource as IPlayerInput;
+
+        if (playerInput == null)
+            Debug.LogError(this);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (gameManager != null && pauseController.isPaused)
-            return;
+        if (pauseController.isPaused) return;
 
-        float moveX = 0f;
-        float moveY = 0f;
-
-        if (Keyboard.current != null)
-        {
-            if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) moveX -= 1f;
-            if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) moveX += 1f;
-            if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed) moveY += 1f;
-            if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed) moveY -= 1f;
-        }
-
-        Vector2 moveDirection = new Vector2(moveX, moveY).normalized;
+        Vector2 moveDirection = playerInput.GetMoveDirection();
         transform.Translate(moveDirection * moveSpeed * Time.deltaTime);
 
         Vector3 bottomLeft = mainCamera.ViewportToWorldPoint(new Vector3(0f, 0f, 0f));
