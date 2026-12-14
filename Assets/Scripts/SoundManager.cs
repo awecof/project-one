@@ -6,6 +6,7 @@ public class SoundManager : MonoBehaviour
     public AudioClip startBgmClip;
     public AudioClip mainBgmClip;
     public AudioClip gameOverBgmClip;
+    public AudioClip overSfxClip;
     public AudioClip[] hitSfxClips;
     [SerializeField] private AudioSource bgmSource;
     [SerializeField] private AudioSource sfxSource;
@@ -47,6 +48,7 @@ public class SoundManager : MonoBehaviour
         if (clips.Length == 1)
         {
             lastIndex = 0;
+            PlaySfx(clips[0]);
             return;
         }
 

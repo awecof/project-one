@@ -484,15 +484,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
   gameManager: {fileID: 484548495}
-  startBgmClip: {fileID: 8300000, guid: f24f43a877e14024bbd1ba89d5cc73c1, type: 3}
-  mainBgmClip: {fileID: 8300000, guid: 54a464e4b4820ad43a9c2ec611eb6921, type: 3}
-  gameOverBgmClip: {fileID: 8300000, guid: 2f87bbbdff6de0742a402cfa5111bfbb, type: 3}
+  startBgmClip: {fileID: 8300000, guid: 9b3307e0da3774d46bbc5b5839c465dd, type: 3}
+  mainBgmClip: {fileID: 8300000, guid: c381b75608f382248a6fcd262ec1ef69, type: 3}
+  gameOverBgmClip: {fileID: 8300000, guid: 46c4a8757d315e64499d9cf8ab5d680a, type: 3}
+  overSfxClip: {fileID: 8300000, guid: 2de7a30a1c88e3746be7e45814555edc, type: 3}
   hitSfxClips:
-  - {fileID: 8300000, guid: 2fb1fa9b9bba4c84fbef3c63465b3cbf, type: 3}
-  - {fileID: 8300000, guid: 407e334208b25d34aa45f52577ae26c7, type: 3}
-  - {fileID: 8300000, guid: f3c5fa438aa746544a8a0707adcd26c4, type: 3}
-  - {fileID: 8300000, guid: 4f31e5d00e9367d408ea976f8f71b803, type: 3}
-  - {fileID: 8300000, guid: a164735169ece1a40a8f4a3e60a70a6f, type: 3}
+  - {fileID: 8300000, guid: b586016e796fa43478b656e71279dc7f, type: 3}
   bgmSource: {fileID: 2055975076}
   sfxSource: {fileID: 364491324}
 --- !u!1 &364491323
