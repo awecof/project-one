@@ -6,9 +6,11 @@ public class PauseController : MonoBehaviour
 {
     public GameManager gameManager;
     public ScoreManager scoreManager;
+    public ComboManager comboManager;
     public GameObject pausePanel;
     public GameObject pauseButton;
 
+    public bool allowPause = true;
     public bool isPaused = false;
     public int maxPauseCount = 3;
     private int pauseCount = 0;
@@ -22,6 +24,8 @@ public class PauseController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!allowPause) return;
+
         if (gameManager.isGameStarted &&
             !gameManager.isGameOver &&
             Keyboard.current != null &&
@@ -41,13 +45,20 @@ public class PauseController : MonoBehaviour
 
     public void PauseGame()
     {
-        if (!gameManager.isGameStarted || gameManager.isGameOver || isPaused) return;
+        if (!allowPause ||
+            !gameManager.isGameStarted ||
+            gameManager.isGameOver ||
+            isPaused)
+        {
+            return;
+        }
 
         isPaused = true;
         Time.timeScale = 0f;
-        float targetAlpha = Mathf.Clamp01((float)pauseCount / maxPauseCount);
-        SetPauseOverlayAlpha(targetAlpha);
 
+        if (pausePanel != null) pausePanel.SetActive(true);
+
+        comboManager.OnPause();
         Bullet[] bullets = FindObjectsByType<Bullet>();
         foreach (Bullet bullet in bullets)
         {
@@ -57,21 +68,23 @@ public class PauseController : MonoBehaviour
             }
         }
 
+        float targetAlpha = Mathf.Clamp01((float)pauseCount / maxPauseCount);
+        SetPauseOverlayAlpha(targetAlpha);
+
         if (pauseCount < maxPauseCount)
             pauseCount++;
-
-        if (pausePanel != null) pausePanel.SetActive(true);
     }
 
     public void ResumeGame()
     {
         if (!isPaused) return;
 
-        scoreManager.AddResumeBonus(scoreManager.CountBulletsBeing());
         isPaused = false;
         Time.timeScale = 1f;
 
         if (pausePanel != null) pausePanel.SetActive(false);
+
+        comboManager.OnResume();
     }
 
     private void SetPauseOverlayAlpha(float alpha)

@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     public ScoreManager scoreManager;
     public PauseController pauseController;
     public BulletSpawner bulletSpawner;
+    public TiltInput tiltInput;
     public GameObject startPanel;
     public GameObject gameOverPanel;
 
@@ -41,6 +42,8 @@ public class GameManager : MonoBehaviour
         startPanel.SetActive(false);
         pauseController.pauseButton.SetActive(true);
         soundManager.PlayBgm(soundManager.mainBgmClip);
+
+        if (tiltInput != null) tiltInput.Calibrate();
     }
 
     public void EndGame()

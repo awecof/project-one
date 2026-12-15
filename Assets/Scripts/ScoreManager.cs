@@ -35,14 +35,14 @@ public class ScoreManager : MonoBehaviour
         }
     }
 
-    public int CountBulletsBeing()
+    public int CountNewVisibleBullets()
     {
         int count = 0;
         Bullet[] bullets = FindObjectsByType<Bullet>();
 
         foreach (Bullet bullet in bullets)
         {
-            if (bullet == null || bullet.hasCountedBonus) continue;
+            if (bullet.hasCountedBonus || !bullet.IsVisible) continue;
 
             bullet.hasCountedBonus = true;
             count++;
@@ -100,22 +100,25 @@ public class ScoreManager : MonoBehaviour
 
     public void CompareBestScore()
     {
+        bool changed = false;
         float bestScore = PlayerPrefs.GetFloat("BestScore", 0f);
         float bestTime = PlayerPrefs.GetFloat("BestTime", 0f);
 
         if (currentScore > bestScore)
         {
+            changed = true;
             bestScore = currentScore;
             PlayerPrefs.SetFloat("BestScore", bestScore);
         }
 
         if (surviveTime > bestTime)
         {
+            changed = true;
             bestTime = surviveTime;
             PlayerPrefs.SetFloat("BestTime", bestTime);
         }
 
-        if (currentScore > bestScore || surviveTime > bestTime)
+        if (changed)
             PlayerPrefs.Save();
 
         bestScoreText.text = "BEST : " + bestScore.ToString("F2");

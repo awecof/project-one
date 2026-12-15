@@ -5,6 +5,7 @@ public class Bullet : MonoBehaviour
     private Camera mainCamera;
     private SpriteRenderer spriteRenderer;
 
+    public static float globalSpeedMultiplier = 1f;
     public bool hasCountedBonus { get; set; } = false;
     public float speed = 5f;
     public float minPauseSpeed = 1f;
@@ -13,6 +14,8 @@ public class Bullet : MonoBehaviour
     private float elapsedTime = 0f;
     private float passedDistance = 0f;
     private Vector2 moveDirection = Vector2.right;
+
+    public bool IsVisible => !IsOutsideCamera(mainCamera, -0.02f);
 
     void Awake()
     {
@@ -35,9 +38,10 @@ public class Bullet : MonoBehaviour
             return;
         }
 
+        float step = speed * globalSpeedMultiplier * Time.deltaTime;
         elapsedTime += Time.deltaTime;
-        passedDistance += speed * Time.deltaTime;
-        transform.Translate(moveDirection * speed * Time.deltaTime);
+        passedDistance += step;
+        transform.Translate(moveDirection * step);
     }
 
     public void SetDirectionToPlayer()
@@ -66,7 +70,7 @@ public class Bullet : MonoBehaviour
         SetSpeed(Random.Range(minSpeed, maxSpeed));
     }
 
-    private bool IsOutsideCamera(Camera cam)
+    private bool IsOutsideCamera(Camera cam, float margin = 0f)
     {
         if (cam == null || !cam.orthographic) return false;
 
@@ -78,8 +82,8 @@ public class Bullet : MonoBehaviour
 
         float halfHeight = cam.orthographicSize;
         float halfWidth = halfHeight * cam.aspect;
-        float limitX = halfWidth + halfExtents.x;
-        float limitY = halfHeight + halfExtents.y;
+        float limitX = halfWidth + halfExtents.x + margin;
+        float limitY = halfHeight + halfExtents.y + margin;
 
         return Mathf.Abs(pos.x - camPos.x) > limitX ||
             Mathf.Abs(pos.y - camPos.y) > limitY;

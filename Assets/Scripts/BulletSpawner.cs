@@ -6,13 +6,13 @@ public class BulletSpawner : MonoBehaviour
     public GameManager gameManager;
     private Camera mainCamera;
     private SpriteRenderer bulletSpriteRenderer;
-    private Vector2 bulletHalfExtents;
 
     public float spawnInterval = 0.8f;
     public float minInterval = 0.25f;
     public float difficultyRate = 0.005f;
     public float maxDifficultyTimer = 0f;
     private float timer = 0f;
+    private Vector2 bulletHalfExtents;
 
     void Awake()
     {
@@ -97,6 +97,15 @@ public class BulletSpawner : MonoBehaviour
                 ? Random.Range(2f, 7f)
                 : bulletScript.speed;
             bulletScript.SetSpeed(targetSpeed);
+        }
+    }
+
+    public void SpawnExtraBullets(int count)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            Vector2 pos = GetSpawnPositionOutsideCamera(mainCamera, bulletHalfExtents);
+            SpawnBullet(pos);
         }
     }
 }

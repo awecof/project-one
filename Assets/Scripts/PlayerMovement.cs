@@ -6,19 +6,22 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     public PauseController pauseController;
-    public MonoBehaviour inputSource;
+    public MonoBehaviour keyboardSource;
+    public MonoBehaviour tiltSource;
     private Camera mainCamera;
     private SpriteRenderer spriteRenderer;
-    private IPlayerInput playerInput;
 
     public float moveSpeed = 7f;
+    private IPlayerInput playerInput;
 
 
     void Awake()
     {
         mainCamera = Camera.main;
         spriteRenderer = GetComponent<SpriteRenderer>();
-        playerInput = inputSource as IPlayerInput;
+        playerInput = keyboardSource as IPlayerInput;
+        bool useTilt = SystemInfo.supportsAccelerometer && Application.isMobilePlatform;
+        playerInput = (useTilt ? tiltSource : keyboardSource) as IPlayerInput;
 
         if (playerInput == null)
             Debug.LogError(this);
