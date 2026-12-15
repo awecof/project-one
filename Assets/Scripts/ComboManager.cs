@@ -14,7 +14,7 @@ public class ComboManager : MonoBehaviour
 
     [Header("콤보별 값 (0번 째 = 1콤보")]
     public float[] speedMultipliers = { 1f, 2f, 3f };
-    public int[] extraBullets = { 0, 2, 4 };
+    public int[] extraBullets = { 1, 2, 3 };
 
     private float lastPauseTime = float.NegativeInfinity;
     private bool pauseCounted = false;

@@ -9,12 +9,20 @@ public class GameManager : MonoBehaviour
     public PauseController pauseController;
     public BulletSpawner bulletSpawner;
     public TiltInput tiltInput;
+    public GameModeConfig gameModeConfig;
     public GameObject startPanel;
     public GameObject gameOverPanel;
+    public GameObject settingButton;
 
     public bool isGameStarted = false;
     public bool isGameOver = false;
     private static bool isRestarting = false;
+
+    void Awake()
+    {
+        if (gameModeConfig != null)
+            pauseController.allowPause = gameModeConfig.allowPause;
+    }
 
     void Start()
     {
@@ -39,8 +47,9 @@ public class GameManager : MonoBehaviour
     public void StartGame()
     {
         isGameStarted = true;
+        settingButton.SetActive(false);
         startPanel.SetActive(false);
-        pauseController.pauseButton.SetActive(true);
+        pauseController.pauseButton.SetActive(pauseController.allowPause);
         soundManager.PlayBgm(soundManager.mainBgmClip);
 
         if (tiltInput != null) tiltInput.Calibrate();
@@ -51,6 +60,7 @@ public class GameManager : MonoBehaviour
         pauseController.ResumeGame();
 
         isGameOver = true;
+        settingButton.SetActive(true);
         gameOverPanel.SetActive(true);
         pauseController.pauseButton.SetActive(false);
         soundManager.PlayBgm(soundManager.gameOverBgmClip);

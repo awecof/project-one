@@ -9,5 +9,5 @@ public class GameModeConfig : MonoBehaviour
     public Vector2 bulletScaleRange = Vector2.one;
     public Vector2 speedRange = new(2f, 7f);
     public bool allowPause = true;
-    public float playerScale = 1f;
+    public float playerScale = 0.7f;
 }
