@@ -1326,10 +1326,11 @@ MonoBehaviour:
   scoreManager: {fileID: 2050175425}
   pauseController: {fileID: 1048095042}
   bulletSpawner: {fileID: 154931715}
-  tiltInput: {fileID: 0}
-  gameModeConfig: {fileID: 0}
+  tiltInput: {fileID: 2074022551}
+  gameModeConfig: {fileID: 236302896}
   startPanel: {fileID: 1179384210}
   gameOverPanel: {fileID: 1547807219}
+  settingButton: {fileID: 1312422594}
   isGameStarted: 0
   isGameOver: 0
 --- !u!1 &519420028
@@ -4371,7 +4372,7 @@ GameObject:
   - component: {fileID: 1776614188}
   - component: {fileID: 1776614189}
   m_Layer: 5
-  m_Name: PlayerScaleSlider
+  m_Name: PlayerSizeSlider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4449,7 +4450,19 @@ MonoBehaviour:
   m_Value: 0.7
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1974826964}
+        m_TargetAssemblyTypeName: PlayerSizeController, Assembly-CSharp
+        m_MethodName: SetScale
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1811369535
 GameObject:
   m_ObjectHideFlags: 0
@@ -5034,6 +5047,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSizeController
   gameManager: {fileID: 484548495}
   player: {fileID: 1758399072}
+  PlayerSizeSlider: {fileID: 1776614187}
   minScale: 0.5
   maxScale: 0.9
   defaultScale: 0.7
@@ -5465,10 +5479,10 @@ SceneRoots:
   - {fileID: 2050175424}
   - {fileID: 1058138041}
   - {fileID: 1457438358}
-  - {fileID: 1557517311}
   - {fileID: 1048095041}
+  - {fileID: 1557517311}
+  - {fileID: 1974826963}
   - {fileID: 265406605}
   - {fileID: 2074022550}
   - {fileID: 154931714}
-  - {fileID: 1974826963}
   - {fileID: 1758399072}
