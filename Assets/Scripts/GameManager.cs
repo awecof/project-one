@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -12,7 +13,9 @@ public class GameManager : MonoBehaviour
     public TiltInput tiltInput;             // 폰 기울기 보정용 (PC에서는 비워둬도 됨)
     public GameObject startPanel;
     public GameObject gameOverPanel;
+    public GameObject recordButton;
     public GameObject settingButton;
+    public TextMeshProUGUI scoreText;
 
     [Header("모드")]
     public GameModeConfig gameModeConfig;   // 이번 판의 규칙. 비어 있으면 각 컴포넌트의 인스펙터 값을 사용
@@ -41,7 +44,6 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (isGameOver &&
@@ -55,8 +57,10 @@ public class GameManager : MonoBehaviour
     public void StartGame()
     {
         isGameStarted = true;
+        recordButton.SetActive(false);
         settingButton.SetActive(false);
         startPanel.SetActive(false);
+        scoreText.gameObject.SetActive(true);
         pauseController.pauseButton.SetActive(pauseController.allowPause);
         soundManager.PlayBgm(soundManager.mainBgmClip);
 
@@ -69,6 +73,7 @@ public class GameManager : MonoBehaviour
         pauseController.ResumeGame();   // 일시정지 중 죽는 경우를 대비해 먼저 해제
 
         isGameOver = true;
+        recordButton.SetActive(true);
         settingButton.SetActive(true);
         gameOverPanel.SetActive(true);
         pauseController.pauseButton.SetActive(false);

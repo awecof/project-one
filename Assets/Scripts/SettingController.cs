@@ -7,6 +7,7 @@ public class SettingController : MonoBehaviour
     public GameObject startPanel;
     public GameObject gameOverPanel;
     public GameObject settingPanel;
+    public GameObject recordButton;
     public GameObject settingButton;
     public TextMeshProUGUI scoreText;
 
@@ -25,9 +26,10 @@ public class SettingController : MonoBehaviour
         if (gameManager.isGameOver)
         {
             gameOverPanel.SetActive(!gameOverPanel.activeSelf);
+            scoreText.gameObject.SetActive(!scoreText.gameObject.activeSelf);
         }
 
+        recordButton.SetActive(!recordButton.activeSelf);
         settingButton.SetActive(!settingButton.activeSelf);
-        scoreText.gameObject.SetActive(!scoreText.gameObject.activeSelf);
     }
 }

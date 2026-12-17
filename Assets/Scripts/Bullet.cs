@@ -33,7 +33,6 @@ public class Bullet : MonoBehaviour
         defaultSpeed = speed;
     }
 
-    // Update is called once per frame
     void Update()
     {
         // passedDistance > 0 조건: 생성 직후 첫 프레임에 화면 밖이라고 바로 반환되는 것을 방지

@@ -42,7 +42,6 @@ public class BulletSpawner : MonoBehaviour
             maxSize: 200);
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (!gameManager.isGameStarted)
