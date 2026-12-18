@@ -30,14 +30,14 @@ public class BulletSpawner : MonoBehaviour
 
         // 프리팹은 씬에 없으므로 renderer.bounds 대신 스프라이트 자체 크기를 사용
         bulletSpriteRenderer = bulletPrefab.GetComponent<SpriteRenderer>();
-        bulletHalfExtents = (Vector2)bulletSpriteRenderer.bounds.extents * (Vector2)bulletPrefab.transform.localScale;
+        bulletHalfExtents = (Vector2)bulletSpriteRenderer.sprite.bounds.extents * (Vector2)bulletPrefab.transform.localScale;
 
         // 총알을 Destroy하지 않고 껐다 켜며 재사용해서 GC 부담을 줄임 (모바일에서 중요)
         bulletPool = new ObjectPool<Bullet>(
             createFunc: () => Instantiate(bulletPrefab).GetComponent<Bullet>(),
             actionOnGet: b => b.gameObject.SetActive(true),
             actionOnRelease: b => b.gameObject.SetActive(false),
-            actionOnDestroy: b => Destroy(b.gameObject),
+            actionOnDestroy: b => { if (b != null) Destroy(b.gameObject); },
             defaultCapacity: 30,
             maxSize: 200);
     }

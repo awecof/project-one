@@ -11,6 +11,7 @@ public class PlayerCollision : MonoBehaviour
         // 하트: 체력 회복 후 사라짐
         if (other.CompareTag("Heart"))
         {
+            soundManager.PlaySfx(soundManager.healSfxClip);
             playerHealth.Heal();
             Destroy(other.gameObject);
             return;
@@ -21,8 +22,8 @@ public class PlayerCollision : MonoBehaviour
         // 무적 중에는 총알이 사라진다
         if (playerHealth.IsInvincible)
         {
-            other.GetComponent<Bullet>().Release();
             soundManager.PlaySfx(soundManager.invincibleSfxClip);
+            other.GetComponent<Bullet>().Release();
             return;
         }
 

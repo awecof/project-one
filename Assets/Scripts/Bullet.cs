@@ -15,11 +15,11 @@ public class Bullet : MonoBehaviour
     private Camera mainCamera;
     private SpriteRenderer spriteRenderer;
     private IObjectPool<Bullet> pool;
-    private Vector3 baseScale;
     private float defaultSpeed;
     private float passedDistance = 0f;
-    private Vector2 moveDirection = Vector2.right;
     private bool released = false;
+    private Vector3 baseScale;
+    private Vector2 moveDirection;
 
     public float DefaultSpeed => defaultSpeed;
 

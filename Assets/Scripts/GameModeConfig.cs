@@ -22,7 +22,6 @@ public class GameModeConfig : ScriptableObject
 
     [Header("규칙")]
     public bool allowPause = true;          // false면 일시정지와 콤보가 없는 모드
-    public int maxHp = 1;                   // 1이면 기존처럼 한 대 맞으면 게임 오버
+    public int maxHp = 3;                   // 1이면 기존처럼 한 대 맞으면 게임 오버
     public int invincibleTime = 1;        // 피격 후 무적 시간 (초)
-    public float playerScale = 0.7f;
 }

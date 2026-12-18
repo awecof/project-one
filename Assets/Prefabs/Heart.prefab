@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 370868341038377735}
   - component: {fileID: 9022700141553382526}
   - component: {fileID: 6709712492776601729}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Heart
   m_TagString: Heart
   m_Icon: {fileID: 0}

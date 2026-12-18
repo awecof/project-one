@@ -7,6 +7,7 @@ public class SoundManager : MonoBehaviour
     public AudioClip mainBgmClip;
     public AudioClip gameOverBgmClip;
     public AudioClip invincibleSfxClip;
+    public AudioClip healSfxClip;
     public AudioClip overSfxClip;
     public AudioClip[] hitSfxClips;
     [SerializeField] private AudioSource bgmSource;

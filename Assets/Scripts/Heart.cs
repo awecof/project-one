@@ -7,8 +7,8 @@ using UnityEngine;
 public class Heart : MonoBehaviour
 {
     private SpriteRenderer spriteRenderer;
-    private float lifeTime = 6f;
-    private float rotationSpeed = 10f;
+    private float lifeTime = 5f;
+    private float rotationSpeed = -10f;
     private float elapsed;
     private Color originalColor;
 
