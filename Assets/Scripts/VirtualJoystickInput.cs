@@ -60,7 +60,7 @@ public class VirtualJoystickInput : MonoBehaviour, IPlayerInput,
         Vector2 clamped = Vector2.ClampMagnitude(offset, radius);
         handle.anchoredPosition = clamped;
 
-        // 0~1 크기의 방향 벡터로 바꾸고 데드존 적용
+        // 0 ~ 1 크기의 방향 벡터로 바꾸고 데드존 적용
         Vector2 normalized = clamped / radius;
         direction = normalized.magnitude < deadZone ? Vector2.zero : normalized;
     }
