@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,12 +14,19 @@ public class SettingController : MonoBehaviour
     public GameObject settingButton;
     public TextMeshProUGUI scoreText;
 
+    [Header("플레이어 크기")]
+    public PlayerSizeController playerSizeController;
+    public Slider playerSizeSlider;
+    public TextMeshProUGUI playerSizeValueText;
+
     [Header("조작 설정")]
     public PlayerMovement playerMovement;
     public TiltInput tiltInput;
     public TMP_Dropdown controlModeDropdown;    // 항목 순서: 자동, 기울기, 조이스틱, 키보드 (ControlMode 순서와 같아야 함)
     public Slider sensitivitySlider;     // 권장 범위 1 ~ 5
     public Slider deadZoneSlider;        // 권장 범위 0 ~ 0.3
+    public TextMeshProUGUI sensitivityValueText;
+    public TextMeshProUGUI deadZoneValueText;
 
     void Start()
     {
@@ -27,12 +35,23 @@ public class SettingController : MonoBehaviour
         if (controlModeDropdown != null)
             controlModeDropdown.SetValueWithoutNotify((int)InputSettings.Mode);
 
+        if (playerSizeSlider != null && playerSizeController != null)
+        {
+            playerSizeSlider.SetValueWithoutNotify(playerSizeController.CurrentScale);
+            UpdatePlayerSizeText();
+        }
+
         if (sensitivitySlider != null)
+        {
             sensitivitySlider.SetValueWithoutNotify(InputSettings.Sensitivity);
+            UpdateSensitivityText();
+        }
 
         if (deadZoneSlider != null)
+        {
             deadZoneSlider.SetValueWithoutNotify(InputSettings.DeadZone);
-
+            UpdateDeadZoneText();
+        }
     }
 
     public void ToggleCreditPanel()
@@ -71,17 +90,32 @@ public class SettingController : MonoBehaviour
     }
 
     // Slider -> On Value Changed (float)
+    public void OnPlayerSizeChanged(float value)
+    {
+        float rounded = Mathf.Round(value * 100f) / 100f;
+        playerSizeSlider.SetValueWithoutNotify(rounded);
+        playerSizeController.SetScale(rounded);
+        UpdatePlayerSizeText();
+    }
+
+    // Slider -> On Value Changed (float)
     public void OnSensitivityChanged(float value)
     {
-        InputSettings.Sensitivity = value;
+        float rounded = Mathf.Round(value * 100f) / 100f;
+        sensitivitySlider.SetValueWithoutNotify(rounded); // 손잡이를 반올림한 값 위치로 이동
+        InputSettings.Sensitivity = rounded;
         tiltInput.ApplySettings();
+        UpdateSensitivityText();
     }
 
     // Slider -> On Value Changed (float)
     public void OnDeadZoneChanged(float value)
     {
-        InputSettings.DeadZone = value;
+        float rounded = Mathf.Round(value * 100f) / 100f;
+        deadZoneSlider.SetValueWithoutNotify(rounded);
+        InputSettings.DeadZone = rounded;
         tiltInput.ApplySettings();
+        UpdateDeadZoneText();
     }
 
     // Button -> On Click()
@@ -95,5 +129,24 @@ public class SettingController : MonoBehaviour
     private void OnApplicationPause(bool paused)
     {
         if (paused) InputSettings.Save();
+    }
+
+    private void UpdatePlayerSizeText()
+    {
+        if (playerSizeValueText != null)
+            playerSizeValueText.text = playerSizeController.CurrentScale.ToString("F2");
+
+    }
+
+    private void UpdateSensitivityText()
+    {
+        if (sensitivityValueText != null)
+            sensitivityValueText.text = InputSettings.Sensitivity.ToString("F2");
+    }
+
+    private void UpdateDeadZoneText()
+    {
+        if (deadZoneValueText != null)
+            deadZoneValueText.text = InputSettings.DeadZone.ToString("F2");
     }
 }

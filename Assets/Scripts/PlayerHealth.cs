@@ -11,8 +11,8 @@ public class PlayerHealth : MonoBehaviour
     public GameManager gameManager;
     public TextMeshProUGUI hpText;  // 비워두면 체력 표시를 하지 않음
 
-    public int MaxHp { get; private set; } = 4;
-    public int CurrentHp { get; private set; } = 4;
+    public int MaxHp { get; private set; } = 3;
+    public int CurrentHp { get; private set; } = 3;
     public bool IsInvincible { get; private set; } = false;
 
     private SpriteRenderer spriteRenderer;
@@ -67,8 +67,6 @@ public class PlayerHealth : MonoBehaviour
     {
         if (hpText == null) return;
 
-        // 체력이 1뿐인 모드에서는 표시할 필요가 없음
-        hpText.gameObject.SetActive(MaxHp > 1);
         hpText.text = $"HP : {CurrentHp}/{MaxHp}";
     }
 

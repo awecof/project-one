@@ -27,8 +27,12 @@ public class PlayerCollision : MonoBehaviour
             return;
         }
 
+        if (playerHealth.CurrentHp > 1)
+            soundManager.PlayRandomSound(soundManager.hitSfxClips, ref SoundManager.lastHitIndex);
+        else
+            soundManager.PlaySfx(soundManager.overSfxClip);
+
         bool dead = playerHealth.TakeDamage();
-        soundManager.PlayRandomSound(soundManager.hitSfxClips, ref SoundManager.lastHitIndex);
 
         if (dead)
         {

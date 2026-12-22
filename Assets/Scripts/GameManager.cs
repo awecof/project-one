@@ -11,11 +11,13 @@ public class GameManager : MonoBehaviour
     public PauseController pauseController;
     public BulletSpawner bulletSpawner;
     public TiltInput tiltInput;             // 폰 기울기 보정용 (PC에서는 비워둬도 됨)
+    public PlayerHealth playerHealth;
     public GameObject startPanel;
     public GameObject gameOverPanel;
     public GameObject recordButton;
     public GameObject settingButton;
     public TextMeshProUGUI scoreText;
+    public TextMeshProUGUI hpText;
 
     [Header("모드")]
     public GameModeConfig gameModeConfig;   // 이번 판의 규칙. 비어 있으면 각 컴포넌트의 인스펙터 값을 사용
@@ -61,6 +63,7 @@ public class GameManager : MonoBehaviour
         settingButton.SetActive(false);
         startPanel.SetActive(false);
         scoreText.gameObject.SetActive(true);
+        hpText.gameObject.SetActive(playerHealth.MaxHp > 1);
         pauseController.pauseButton.SetActive(pauseController.allowPause);
         soundManager.PlayBgm(soundManager.mainBgmClip);
 
@@ -77,6 +80,7 @@ public class GameManager : MonoBehaviour
         settingButton.SetActive(true);
         gameOverPanel.SetActive(true);
         pauseController.pauseButton.SetActive(false);
+        hpText.gameObject.SetActive(false);
         soundManager.PlayBgm(soundManager.gameOverBgmClip);
         bulletSpawner.maxDifficultyTimer = 20f; // 게임 오버 연출용 총알이 랜담 속도로 나오게 함
 

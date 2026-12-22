@@ -12,7 +12,7 @@ public class ComboManager : MonoBehaviour
     public float minPauseGap = 0.5f;
     public int maxCombo = 5;
 
-    [Header("콤보별 값 (0번 째 = 1콤보")]
+    [Header("콤보별 값 (0번 째 = 1콤보)")]
     public float[] speedMultipliers = { 1f, 2f, 3f };
     public int[] extraBullets = { 1, 2, 3 };
 
