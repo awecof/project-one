@@ -29,14 +29,14 @@ public class HeartSpawner : MonoBehaviour
 
         if (heartPrefab == null || playerHealth.MaxHp <= 1) return;
 
+        if (playerHealth.CurrentHp >= playerHealth.MaxHp) return;
+
         timer += Time.deltaTime;
 
         if (timer < nextInterval) return;
 
         timer = 0f;
         nextInterval = Random.Range(intervalRange.x, intervalRange.y);
-
-        if (playerHealth.CurrentHp >= playerHealth.MaxHp) return;
 
         SpawnHeart();
     }

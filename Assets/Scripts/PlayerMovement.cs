@@ -57,7 +57,7 @@ public class PlayerMovement : MonoBehaviour
     /// </summary>
     public void ApplyControlMode()
     {
-        ControlMode mode = InputSettings.Mode;
+        ControlMode mode = InputSettings.InputMode;
 
         // 자동: 센서가 있는 모바일 기기면 기울기, 아니면 키보드
         // Application.isMobilePlatform까지 보는 이유는 센서가 달린 노트북을 기울기 모드로 잘못 인식하지 않게 하려는 것

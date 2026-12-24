@@ -17,17 +17,17 @@ public enum ControlMode
 /// </summary>
 public static class InputSettings
 {
-    private const string ModeKey = "Input_Mode";
+    private const string InputModeKey = "Input_Mode";
     private const string SensitivityKey = "Input_Sensitivity";
     private const string DeadZoneKey = "Input_DeadZone";
 
-    public const float DefaultSensitivity = 2f;
-    public const float DefaultDeadZone = 0.05f;
+    public const float DefaultSensitivity = 3f;
+    public const float DefaultDeadZone = 0.06f;
 
-    public static ControlMode Mode
+    public static ControlMode InputMode
     {
-        get => (ControlMode)PlayerPrefs.GetInt(ModeKey, (int)ControlMode.Auto);
-        set => PlayerPrefs.SetInt(ModeKey, (int)value);
+        get => (ControlMode)PlayerPrefs.GetInt(InputModeKey, (int)ControlMode.Auto);
+        set => PlayerPrefs.SetInt(InputModeKey, (int)value);
     }
 
     public static float Sensitivity

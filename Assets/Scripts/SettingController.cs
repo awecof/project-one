@@ -22,7 +22,7 @@ public class SettingController : MonoBehaviour
     [Header("조작 설정")]
     public PlayerMovement playerMovement;
     public TiltInput tiltInput;
-    public TMP_Dropdown controlModeDropdown;    // 항목 순서: 자동, 기울기, 조이스틱, 키보드 (ControlMode 순서와 같아야 함)
+    public TMP_Dropdown inputModeDropdown;    // 항목 순서: 자동, 기울기, 조이스틱, 키보드 (ControlMode 순서와 같아야 함)
     public Slider sensitivitySlider;     // 권장 범위 1 ~ 5
     public Slider deadZoneSlider;        // 권장 범위 0 ~ 0.3
     public TextMeshProUGUI sensitivityValueText;
@@ -32,8 +32,8 @@ public class SettingController : MonoBehaviour
     {
         // 저장된 값을 UI에 보여준다.
         // SetValueWithoutNotify는 값만 바꾸고 OnValueChanged 이벤트는 일으키지 않는다 (불필요한 저장/적용 방지)
-        if (controlModeDropdown != null)
-            controlModeDropdown.SetValueWithoutNotify((int)InputSettings.Mode);
+        if (inputModeDropdown != null)
+            inputModeDropdown.SetValueWithoutNotify((int)InputSettings.InputMode);
 
         if (playerSizeSlider != null && playerSizeController != null)
         {
@@ -85,7 +85,7 @@ public class SettingController : MonoBehaviour
     // Dropdown -> On Value Changed (float)
     public void OnControlModeChanged(int index)
     {
-        InputSettings.Mode = (ControlMode)index;
+        InputSettings.InputMode = (ControlMode)index;
         playerMovement.ApplyControlMode();
     }
 
